@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=70.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bonsai-mlx-cli"
+version = "0.1.0"
+description = "Tiny local REPL for the Prism ML Bonsai 8B MLX 1-bit model"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "mlx-lm==0.30.7",
+]
+
+[project.optional-dependencies]
+onebit = [
+  "mlx @ git+https://github.com/PrismML-Eng/mlx.git@b9effaf65ecce0e99a2fb23c8962d34eff95b625",
+]
+
+[project.scripts]
+bonsai = "bonsai:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["bonsai"]
